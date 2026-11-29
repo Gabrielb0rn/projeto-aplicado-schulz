@@ -13,3 +13,10 @@ Thumbs.db
 *.db
 *.sqlite
 *.db-journal
+
+# build do executável (python build_exe.py)
+build/
+dist/
+distribuicao/
+*.spec
+resultados/

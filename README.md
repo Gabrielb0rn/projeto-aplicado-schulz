@@ -2,9 +2,10 @@
 
 Projeto Aplicado I — UniSENAI Florianópolis · Empresa parceira: **Schulz S.A.**
 
-Sistema para automatizar o registro de calibrações metrológicas e a emissão de certificados,
-eliminando as três digitações manuais hoje feitas entre o relatório da MMC, as planilhas de registro e o
-certificado final.
+Sistema que lê as planilhas de calibração da Schulz (export da máquina de medição por coordenadas e
+planilha de registro), aplica as regras de saneamento, grava os ensaios num banco SQLite e emite o
+certificado de calibração em PDF com parecer APROVADO ou REPROVADO. Ele elimina as três digitações manuais
+que hoje separam o relatório da MMC do certificado final.
 
 ## Equipe
 
@@ -18,39 +19,70 @@ Docentes: Prof. MSc. Hugo Menezes Barra e Prof. Rodrigo Losina
 
 ## Entregas
 
-| Entrega | Conteúdo | Onde |
+| Entrega | Conteúdo | Arquivos |
 |---|---|---|
 | AV01 | Identificação do problema, requisitos e regras de negócio | `docs/AV01_PA1_Tema01_Requisitos.pdf` |
-| AV02 | Modelagem do banco de dados relacional | `docs/AV02_PA1_Tema02_Modelagem_BD.pdf` |
+| AV02 | Modelagem do banco de dados | `01_estrutura.md`, `02_dicionario.md`, `03_banco.sql`, `docs/AV02_PA1_Tema02_Modelagem_BD.pdf` |
 | AV03 | MVP Parte 1: classes POO em Python e persistência em SQLite | `04_classes.py`, `05_main.py`, `06_mvp_parte1.md`, `docs/AV03_MVP_Parte1.pdf` |
+| AV04 | MVP final: ingestão das planilhas, certificado em PDF e executável | `07_gerador_certificado.py`, `08_mvp_final_manual.md`, `build_exe.py`, `build_exe.bat`, `docs/AV04_MVP_Final.pdf` |
 
-## Como executar (AV03)
+## Como usar
 
-Requisito: Python 3.10 ou superior. Não há dependências externas (o `sqlite3` faz parte do Python).
+**Executável (Windows):** dê dois cliques em `Schulz_Calibracao.exe`. Ele não precisa de instalação. O
+manual ilustrado está na seção 4 do [`08_mvp_final_manual.md`](08_mvp_final_manual.md).
+
+**Pelo código (VS Code ou terminal):** é preciso ter Python 3.10 ou superior. Não há dependências externas.
 
 ```bash
-python 05_main.py
+python 07_gerador_certificado.py
 ```
 
-O script recria o banco `calibracao_schulz.db` ao lado dele e percorre sete etapas: conexão, instanciação
-dos objetos, `INSERT`, ensaios de calibração, `SELECT`/`UPDATE`/`DELETE`, cenários de erro e relatórios com
-`JOIN`. Para rodar sem gerar arquivo: `python 05_main.py --banco :memory:`.
+Esse comando abre a interface gráfica. Para testar, use as planilhas de `dados_exemplo/`: `01_aprovado_*`,
+`02_reprovado_*` (mesmos valores das planilhas reais do dispositivo 703.1208), `03_bloqueado_*` e
+`04_dados_sujos_*`.
 
-Testes automatizados:
+Modo texto, sem janela:
+
+```bash
+python 07_gerador_certificado.py --cli --planilha dados_exemplo/01_aprovado_registro_703.1305.xlsx --mmc dados_exemplo/01_aprovado_mmc_703.1305.xlsx
+```
+
+**Testes automatizados** (65 testes, AV03 + AV04):
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
+**Gerar o executável** (requer `pip install pyinstaller`):
+
+```bash
+python build_exe.py
+```
+
+O script roda os testes, gera `distribuicao/Schulz_Calibracao/Schulz_Calibracao.exe`, testa o `.exe` nos
+quatro cenários de exemplo e grava os certificados e a evidência do build em
+`distribuicao/Schulz_Calibracao/resultados/`. Os detalhes estão na seção 3 do manual.
+
+**Demonstração da AV03** (terminal): `python 05_main.py`
+
 ## Estrutura
 
 ```text
-04_classes.py      Classes de domínio (Tecnico, Equipamento, Medicao), conexão SQLite e DAOs (CRUD)
-05_main.py         Classe principal de demonstração (relatório de calibração no terminal)
-06_mvp_parte1.md   Documentação técnica: POO, UML, tratamento de erros SQL e validação do fluxo
-tests/             Testes automatizados (unittest)
-docs/              PDFs das entregas
+01_estrutura.md             Estrutura do banco SQLite e diagrama ER (AV02)
+02_dicionario.md            Dicionário de dados (AV02)
+03_banco.sql                DDL, dados de teste e consultas com JOIN (AV02)
+04_classes.py               Classes de domínio, conexão SQLite e DAOs (AV03)
+05_main.py                  Demonstração da AV03 no terminal
+06_mvp_parte1.md            Documentação técnica da AV03
+07_gerador_certificado.py   ETL das planilhas, motor de certificados, PDF e interface (AV04)
+08_mvp_final_manual.md      Arquitetura, build, manual do usuário, testes e conclusões (AV04)
+build_exe.py, build_exe.bat Geração e teste do executável (AV04)
+assets/                     Ícone da aplicação
+dados_exemplo/              Planilhas de exemplo no formato das planilhas da Schulz
+ferramentas/                Gerador das planilhas de exemplo
+tests/                      Testes automatizados (unittest)
+docs/                       PDFs das entregas e telas usadas no manual
 ```
 
-O nome `04_classes.py` segue o roteiro. Como nomes iniciados por dígito não podem ser usados em
-`import`, o módulo é carregado com `importlib.import_module("04_classes")`.
+Os nomes `04_classes.py` e `07_gerador_certificado.py` seguem o roteiro. Como nomes que começam com dígito
+não podem ser usados em `import`, os módulos são carregados com `importlib.import_module`.
