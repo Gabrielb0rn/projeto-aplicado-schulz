@@ -307,8 +307,8 @@ ensaio foi bloqueado e 4 quando a emissão foi recusada. No `.exe`, a saída de 
 
 ## 5. Plano de testes e resultados
 
-Testamos em três níveis: testes automatizados do código, execução do `.exe` gerado e uso da interface com as
-planilhas reais.
+Testamos em quatro níveis: testes automatizados do código, execução do `.exe` gerado, uso da interface com as
+planilhas reais e teste manual do `.exe` numa máquina virtual (seção 5.3).
 
 ### 5.1 Casos de teste
 
@@ -361,6 +361,40 @@ Ran 65 tests in 2.836s
 
 OK
 ```
+
+### 5.3 Teste manual em máquina virtual (Windows Sandbox)
+
+Em 29/11/2026 testamos o `.exe` no Windows Sandbox, uma máquina virtual descartável do Windows 11 que não traz
+Python, com a rede desativada. Extraímos o ZIP, apagamos o banco do pacote para começar do zero e usamos as
+planilhas de `dados_exemplo`. Os 14 prints, com a hora em cada um, estão no ZIP da entrega, na pasta
+`evidencias_teste_windows_sandbox`.
+
+| Caso | O que fizemos | Obtido | Situação |
+|---|---|---|---|
+| VM01 | abrir o `.exe` sem instalar nada | a interface abriu | aprovado |
+| VM02 | emitir o certificado do exemplo 01 (703.1305) | certificado 00001/2026 em PDF, APROVADO 14/14 | aprovado |
+| VM03 | reimportar o exemplo 01 com as planilhas trocadas de campo | o programa identificou as duas pelo conteúdo e não duplicou o ensaio | aprovado |
+| VM04 | escolher duas planilhas de registro | importação recusada; o histórico continuou com 2 ensaios | aprovado |
+| VM05 | importar e emitir o exemplo 02 (703.1208) | certificado 00092/2026, REPROVADO, 8 de 14 conformes | aprovado |
+| VM06 | conferir o histórico e o log de saneamento | 2 certificados, taxa de reprovação de 50%; log do exemplo 01 exibido | aprovado |
+| VM07 | ver a tabela de parâmetros da aba 1 na janela em tamanho reduzido | só o cabeçalho aparece; com a janela maximizada, as linhas aparecem, com rolagem | limitação |
+
+O exemplo 01 recebeu o número 00001 porque o banco estava vazio e a planilha dele não traz um certificado
+anterior. A do exemplo 02 traz o 00091/2026, e por isso o seguinte foi o 00092/2026.
+
+**Limitação conhecida (VM07):** em janelas ou telas de pouca altura, a tabela pode ficar sem espaço para as
+linhas. Recomendamos usar o programa maximizado. O cálculo e o certificado em PDF não são afetados. Não
+testamos em telas menores, como 1366 × 768.
+
+![Pasta do executável extraída no Windows Sandbox](docs/telas/10_sandbox_pasta.jpg)
+
+![Exemplo aprovado, com as planilhas trocadas de campo](docs/telas/11_sandbox_aprovado.jpg)
+
+![Importação recusada: dois arquivos do mesmo tipo](docs/telas/12_sandbox_erro_mesmo_tipo.jpg)
+
+![Histórico com os dois certificados emitidos no Windows Sandbox](docs/telas/13_sandbox_historico.jpg)
+
+![Exemplo reprovado, com a janela maximizada](docs/telas/14_sandbox_reprovado.jpg)
 
 ## 6. Conclusões do projeto
 
