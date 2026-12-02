@@ -25,6 +25,7 @@ Docentes: Prof. MSc. Hugo Menezes Barra e Prof. Rodrigo Losina
 | AV02 | Modelagem do banco de dados | `01_estrutura.md`, `02_dicionario.md`, `03_banco.sql`, `docs/AV02_PA1_Tema02_Modelagem_BD.pdf` |
 | AV03 | MVP Parte 1: classes POO em Python e persistência em SQLite | `04_classes.py`, `05_main.py`, `06_mvp_parte1.md`, `docs/AV03_MVP_Parte1.pdf` |
 | AV04 | MVP final: ingestão das planilhas, certificado em PDF e executável | `07_gerador_certificado.py`, `08_mvp_final_manual.md`, `build_exe.py`, `build_exe.bat`, `docs/AV04_MVP_Final.pdf` |
+| AV05 | Pitch técnico-comercial e vídeo de demonstração | `09_pitch_schulz.pdf`, `09_pitch_schulz.pptx`, `10_roteiro_pitch_video.md` (link do vídeo e divisão de papéis), `ferramentas/consultar_banco.py` |
 
 ## Como usar
 
@@ -63,6 +64,13 @@ O script roda os testes, gera `distribuicao/Schulz_Calibracao/Schulz_Calibracao.
 quatro cenários de exemplo e grava os certificados e a evidência do build em
 `distribuicao/Schulz_Calibracao/resultados/`. Os detalhes estão na seção 3 do manual.
 
+**Conferir o banco direto, sem a interface** (AV05): mostra a integridade referencial, o histórico montado com
+`JOIN`, as medições gravadas e o log de saneamento de um instrumento.
+
+```bash
+python ferramentas/consultar_banco.py --banco distribuicao/Schulz_Calibracao/banco_schulz_mvp.db --tag 703.1311
+```
+
 **Demonstração da AV03** (terminal): `python 05_main.py`
 
 ## Estrutura
@@ -76,10 +84,12 @@ quatro cenários de exemplo e grava os certificados e a evidência do build em
 06_mvp_parte1.md            Documentação técnica da AV03
 07_gerador_certificado.py   ETL das planilhas, motor de certificados, PDF e interface (AV04)
 08_mvp_final_manual.md      Arquitetura, build, manual do usuário, testes e conclusões (AV04)
+09_pitch_schulz.pdf/.pptx   Pitch técnico-comercial (AV05)
+10_roteiro_pitch_video.md   Link do vídeo, divisão de papéis e roteiro do pitch (AV05)
 build_exe.py, build_exe.bat Geração e teste do executável (AV04)
 assets/                     Ícone da aplicação
 dados_exemplo/              Planilhas de exemplo no formato das planilhas da Schulz
-ferramentas/                Gerador das planilhas de exemplo
+ferramentas/                Gerador das planilhas de exemplo e consulta direta ao banco
 tests/                      Testes automatizados (unittest)
 docs/                       PDFs das entregas e telas usadas no manual
 ```
