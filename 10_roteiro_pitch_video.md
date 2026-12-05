@@ -12,12 +12,12 @@ Pitch técnico-comercial e demonstração em vídeo do Schulz Calibração
 
 | Item | Onde está |
 |---|---|
-| Vídeo demonstrativo no YouTube (não listado) | **(link ainda não inserido: o vídeo não foi publicado)** |
+| Vídeo demonstrativo no YouTube (não listado) | <https://youtu.be/PlzOvhcNPMo> |
 | Repositório GitHub final (AV01 a AV05) | <https://github.com/Gabrielb0rn/projeto-aplicado-schulz> |
 | Apresentação do pitch | `09_pitch_schulz.pdf` e `09_pitch_schulz.pptx` (editável) |
 | Roteiro de narração e ficha de entrega | `10_roteiro_pitch_video.md` (este documento) |
 
-**Validação do link do vídeo.** Pendente: o link será conferido em janela anônima depois da publicação do vídeo.
+**Validação do link do vídeo.** Conferido em 05/12/2026 pela API pública oEmbed do YouTube, que só responde para vídeos públicos ou não listados: o vídeo "Schulz Calibração - Pitch técnico-comercial e demonstração (Projeto Aplicado I, AV05)" responde publicamente.
 
 ## 2. Divisão de papéis na apresentação
 
@@ -25,9 +25,9 @@ O pitch e a demonstração são apresentados por um representante da equipe, com
 
 | Integrante | Papel na apresentação | Trecho | Tempo |
 |---|---|---|---|
-| Gabriel Oliveira Born | Representante da equipe: narração do pitch e demonstração ao vivo do executável | vídeo inteiro (blocos A a H) | 0:00 a 8:50 |
+| Gabriel Oliveira Born | Representante da equipe: narração do pitch e demonstração ao vivo do executável | vídeo inteiro (blocos A a H) | 0:00 a 11:46 |
 
-O vídeo tem cerca de 9 minutos. A ordem segue o roteiro da AV05: abertura com a equipe e o problema, estrutura do
+O vídeo tem 11 min 46 s. A ordem segue o roteiro da AV05: abertura com a equipe e o problema, estrutura do
 projeto e do repositório, execução ao vivo do executável, ingestão de uma planilha com dados inconsistentes e
 saída com um caso APROVADO e um REPROVADO.
 
@@ -49,7 +49,7 @@ saída com um caso APROVADO e um REPROVADO.
 
 ## 4. Roteiro do vídeo, bloco a bloco
 
-### Bloco A · 0:00 a 1:40 · (1) Abertura: equipe e problema
+### Bloco A · 0:00 a 1:41 · (1) Abertura: equipe e problema
 
 **Na tela:** Slides 1 a 3
 
@@ -59,7 +59,7 @@ saída com um caso APROVADO e um REPROVADO.
 >
 > **Slide 3.** Esse processo custa em duas frentes. Na produção, o metrologista perde tempo redigitando e o dispositivo demora a voltar para a linha. Na auditoria, o número do certificado é digitado à mão, não há histórico central e qualquer dígito trocado pode aprovar um dispositivo que deveria ser reprovado. Quando rodamos o programa nas planilhas reais do dispositivo 703.1208, ele encontrou três Deviation inconsistentes no relatório da máquina, uma fórmula que marca como reprovados diâmetros que estão dentro da tolerância e datas divergentes para o mesmo ensaio.
 
-### Bloco B · 1:40 a 2:40 · Pitch: solução e proposta de valor
+### Bloco B · 1:41 a 2:44 · Pitch: solução e proposta de valor
 
 **Na tela:** Slides 4 e 5
 
@@ -67,7 +67,7 @@ saída com um caso APROVADO e um REPROVADO.
 >
 > **Slide 5.** Para a engenharia e a metrologia, acaba a redigitação e o parecer é sempre calculado pela mesma regra. Para a qualidade, a numeração é automática e toda correção de dado fica registrada com a célula de origem, o valor original e a regra aplicada, que é exatamente o que um auditor pede. Para a TI, é um executável único, sem instalação, sem dependências externas, com 65 testes automatizados rodando antes de cada build.
 
-### Bloco C · 2:40 a 3:50 · Pitch: arquitetura e engenharia
+### Bloco C · 2:44 a 4:24 · Pitch: arquitetura e engenharia
 
 **Na tela:** Slides 6 e 7
 
@@ -75,19 +75,19 @@ saída com um caso APROVADO e um REPROVADO.
 >
 > **Slide 7.** O banco tem as três tabelas da AV02, técnicos, equipamentos e medições, e três que entraram na AV04: signatários, certificados e o log de saneamento. Está normalizado, com chaves estrangeiras que impedem apagar um equipamento que tem medições e uma restrição única que impede importar o mesmo ensaio duas vezes. A regra de aprovação é determinística: o valor obtido é a média das duas medidas e o parâmetro é aprovado se estiver entre o nominal mais a tolerância inferior e o nominal mais a tolerância superior. Um parâmetro reprovado reprova o instrumento. No dispositivo real 703.1208, a posição 62P_POSICAO_1 deu 0,43 milímetro para uma tolerância de 0,1, então ele é reprovado.
 
-### Bloco D · 3:50 a 4:20 · (2) Estrutura do projeto e do repositório
+### Bloco D · 4:24 a 5:26 · (2) Estrutura do projeto e do repositório
 
 **Na tela:** Página do repositório no GitHub, rolando a lista de arquivos e o README
 
 > Este é o repositório final, com as cinco entregas. Os arquivos seguem a numeração dos roteiros: de 01 a 03 está o banco da AV02, de 04 a 06 o núcleo orientado a objetos da AV03, 07 e 08 são o gerador de certificados e o manual da AV04, e 09 e 10 esta apresentação e o roteiro do vídeo. A pasta tests tem os 65 testes automatizados, dados_exemplo tem as planilhas de teste e docs tem o PDF de cada etapa.
 
-### Bloco E · 4:20 a 4:50 · (3) Execução ao vivo do executável
+### Bloco E · 5:26 a 5:49 · (3) Execução ao vivo do executável
 
 **Na tela:** Explorador de Arquivos na pasta Schulz_Calibracao; dois cliques em Schulz_Calibracao.exe; maximizar a janela
 
 > Agora a demonstração ao vivo. Este é o executável: um arquivo só, que roda sem instalar Python nem banco de dados. A tela tem três abas: importar e emitir, histórico de certificados e log de saneamento.
 
-### Bloco F · 4:50 a 6:10 · (4) Ingestão de planilha inconsistente e saneamento no SQLite
+### Bloco F · 5:49 a 7:15 · (4) Ingestão de planilha inconsistente e saneamento no SQLite
 
 **Na tela:** 
 
@@ -99,7 +99,7 @@ saída com um caso APROVADO e um REPROVADO.
 
 > Para mostrar o saneamento, usamos uma planilha com os mesmos problemas que encontramos nas planilhas da Schulz: o nome do técnico com o acento corrompido, espaços sobrando no nome do cliente, seis traços no lugar do número de série, números gravados como texto com vírgula e o nome do parâmetro com caracteres quebrados. Importamos a planilha. O programa corrigiu o nome do técnico e o do cliente, padronizou os nomes dos parâmetros e gravou as 14 medições. Na aba de log, cada correção aparece com a célula de origem, o valor original, o valor gravado e a regra aplicada. E, para mostrar que isso está mesmo no banco, consultamos o SQLite direto pelo terminal: a integridade referencial está ok e os valores gravados já estão limpos.
 
-### Bloco G · 6:10 a 7:20 · (5) Saída com um cenário REPROVADO e um APROVADO
+### Bloco G · 7:15 a 9:20 · (5) Saída com um cenário REPROVADO e um APROVADO
 
 **Na tela:** 
 
@@ -112,7 +112,7 @@ saída com um caso APROVADO e um REPROVADO.
 
 > Agora os dois cenários de saída. Primeiro o dispositivo 703.1208, com os valores das planilhas reais da Schulz. O resultado é REPROVADO: 8 de 14 parâmetros conformes, e as posições em vermelho passam da tolerância de 0,1 milímetro. O programa também avisa que três valores de Deviation do relatório da máquina não conferem com a conta. Na planilha real o técnico vem escrito sem acento, e o programa reconheceu que é o mesmo técnico já cadastrado, sem criar um registro duplicado. Escolhemos o signatário e emitimos: certificado 00092 de 2026, que continua a numeração que a Schulz usava na planilha. Agora o dispositivo 703.1305: APROVADO, 14 de 14 parâmetros. Emitimos o certificado 00093 de 2026. No histórico aparecem os dois certificados emitidos, com o parecer, e o ensaio da planilha suja como rascunho.
 
-### Bloco H · 7:20 a 8:50 · Pitch: evidências, ganhos, roadmap e encerramento
+### Bloco H · 9:20 a 11:46 · Pitch: evidências, ganhos, roadmap e encerramento
 
 **Na tela:** Slides 8 a 11 (8 e 9 rapidamente, porque a demonstração acabou de mostrar o mesmo)
 
